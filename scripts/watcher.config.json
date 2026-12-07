@@ -1,0 +1,97 @@
+{
+  "_note": "EXAMPLE CONFIG. All thresholds tunable. Times are America/New_York. Hits inside immediate_window wake the downstream agent at once; others queue to state/digest-queue.json and go out in one digest at digest_time (13:15 on early-close days). Replace tickers with your own watchlist. trial=true writes alerts-desk.md only (dedupe log); set trial=false to write alerts-sent.md.",
+  "trial": true,
+  "core": [
+    "NVDA",
+    "AMD",
+    "TSLA",
+    "QQQ",
+    "MSFT"
+  ],
+  "extra": [
+    "SMH",
+    "TSM",
+    "AVGO",
+    "MU",
+    "ASML",
+    "INTC",
+    "ARM"
+  ],
+  "index_like": [
+    "QQQ",
+    "QQQM",
+    "SMH",
+    "SOXX",
+    "SPY"
+  ],
+  "leverage": {
+    "SOXL": 3,
+    "TQQQ": 3
+  },
+  "move_pct_stock": 3.0,
+  "move_pct_index": 2.0,
+  "bucket_pct": 3.0,
+  "volume_ratio": 2.0,
+  "volume_min_minutes": 30,
+  "vix_jump_pct": 10.0,
+  "vix_level": 30.0,
+  "news_keywords": [
+    "guidance",
+    "downgrade",
+    "upgrade",
+    "export control",
+    "entity list",
+    "probe",
+    "investigation",
+    "sec ",
+    "subpoena",
+    "offering",
+    "s-3",
+    "merger",
+    "acquire",
+    "acquisition",
+    "ceo",
+    "resign",
+    "halt",
+    "short report",
+    "short seller",
+    "hindenburg",
+    "hunterbrook",
+    "citron",
+    "muddy waters",
+    "earnings",
+    "quarterly results"
+  ],
+  "news_max_age_hours": 6,
+  "edgar_forms": [
+    "8-K"
+  ],
+  "cooldown_minutes": 90,
+  "max_wakes_per_day": 6,
+  "windows": [
+    {
+      "start": "07:00",
+      "end": "09:30",
+      "every_min": 10
+    },
+    {
+      "start": "09:30",
+      "end": "16:00",
+      "every_min": 5
+    },
+    {
+      "start": "16:00",
+      "end": "17:00",
+      "every_min": 15
+    }
+  ],
+  "user_agent": "Mozilla/5.0 (premarket-toolkit watcher)",
+  "http_timeout": 12,
+  "news_per_ticker": 3,
+  "max_hits_per_wake": 25,
+  "immediate_window": {
+    "start": "08:50",
+    "end": "11:00"
+  },
+  "digest_time": "16:15"
+}
