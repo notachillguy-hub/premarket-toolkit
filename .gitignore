@@ -1,0 +1,19 @@
+# Secrets and local runtime data: never commit
+.env
+.env.*
+.webhook
+*.key
+*.pem
+scripts/state/
+scripts/logs/
+scripts/data/
+state/
+logs/
+receipts/
+daily/
+/positions.md
+alerts-*.md
+*.log
+__pycache__/
+*.pyc
+.venv/
